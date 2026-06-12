@@ -1,0 +1,52 @@
+:root {
+	--color-brand-rose: #f4a5b8;
+	--color-brand-rose-dark: #e8809a;
+	--color-brand-blush: #fce4ec;
+	--color-brand-gold: #f6d365;
+	--color-brand-cream: #fff9e6;
+	--color-brand-sky: #a8d8ea;
+	--color-brand-sky-dark: #7ec8e3;
+	--color-brand-lavender: #d4b8e0;
+	--color-brand-red: #f4a5b8;
+	--color-brand-orange: #f6d365;
+	--color-brand-violet: #d4b8e0;
+
+	--font-serif: 'Playfair Display', serif;
+
+	--color-bg: #ffffff;
+	--color-bg-subtle: #fafafa;
+	--color-text: #262626;
+	--color-text-secondary: #737373;
+	--color-muted: #a3a3a3;
+	--color-border: #e5e5e5;
+	--color-border-subtle: #f0f0f0;
+	--color-surface: #ffffff;
+	--color-accent: #e8809a;
+	--color-accent-hover: #f4a5b8;
+	--color-on-accent: white;
+	--color-accent-ring: color-mix(in srgb, #e8809a 25%, transparent);
+
+	--emdash-search-bg: var(--color-bg);
+	--emdash-search-text: var(--color-text);
+	--emdash-search-muted: var(--color-muted);
+	--emdash-search-border: var(--color-border);
+	--emdash-search-hover: var(--color-surface);
+	--emdash-search-highlight: var(--color-text);
+}
+
+html.dark {
+	--color-bg: #121212;
+	--color-bg-subtle: #1a1a1a;
+	--color-text: #e5e5e5;
+	--color-text-secondary: #a3a3a3;
+	--color-muted: #6b6b6b;
+	--color-border: #333333;
+	--color-border-subtle: #2a2a2a;
+	--color-surface: #1f1f1f;
+	--color-brand-blush: #2a1a24;
+	--color-brand-blush: #2d1f28;
+	--color-brand-gold: #b89a3c;
+	--color-brand-cream: #2a251a;
+}
+
+

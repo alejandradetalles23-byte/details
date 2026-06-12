@@ -1,0 +1,62 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+	price?: number;
+	featuredImage?: { src?: string; alt?: string };
+	href: string;
+	category?: string;
+}
+
+const { title, description, price, featuredImage, href, category } = Astro.props;
+const imgSrc = featuredImage?.src || "";
+const imgAlt = featuredImage?.alt || title;
+---
+
+<article class="group bg-[var(--color-surface)] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-[var(--color-brand-blush)]/60 flex flex-col h-full transform hover:-translate-y-1">
+	<div class="relative aspect-[4/5] overflow-hidden">
+		<a href={href} class="block w-full h-full">
+			{imgSrc ? (
+				<img
+					src={imgSrc}
+					alt={imgAlt}
+					class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+				/>
+			) : (
+				<div class="w-full h-full bg-[var(--color-brand-blush)]/30 flex items-center justify-center text-[var(--color-brand-rose)]/40">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+				</div>
+			)}
+		</a>
+		{category && (
+			<span class="absolute top-4 left-4 px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-bold text-[var(--color-brand-rose-dark)]">
+				{category}
+			</span>
+		)}
+		<div class="absolute inset-x-0 bottom-0 p-4 bg-linear-to-t from-black/50 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+			<span class="text-white text-sm font-medium">Ver detalles</span>
+		</div>
+	</div>
+	<div class="p-6 flex flex-col flex-grow">
+		<div class="flex justify-between items-start mb-2">
+			<h3 class="text-lg font-bold text-[var(--color-text)] line-clamp-1 font-serif">{title}</h3>
+			{price !== undefined && (
+				<span class="text-lg font-bold text-[var(--color-brand-rose-dark)] shrink-0 ml-2">${price.toFixed(2)}</span>
+			)}
+		</div>
+		{description && (
+			<p class="text-[var(--color-text-secondary)] text-sm line-clamp-2 mb-6 flex-grow">{description}</p>
+		)}
+		<a
+			href={href}
+			class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-linear-to-r from-[var(--color-brand-rose)] to-[var(--color-brand-sky)] text-white font-black text-sm tracking-wide transition-all active:scale-[0.98] shadow-lg hover:shadow-[var(--color-brand-rose)]/20 hover:-translate-y-0.5 no-underline"
+		>
+			Ver Arreglo
+		</a>
+	</div>
+</article>
+
+<style>
+	.line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+	.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

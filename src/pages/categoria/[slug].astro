@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getArrangements, getCategories } from "../../lib/api";
+
+const slug = Astro.params.slug || "";
+
+let categories: Awaited<ReturnType<typeof getCategories>> = [];
+let arrangements: Awaited<ReturnType<typeof getArrangements>> = [];
+try {
+	categories = await getCategories();
+	const cat = categories.find((c) => c.slug === slug);
+	if (cat) {
+		arrangements = await getArrangements(cat.id);
+	}
+} catch {}
+
+const term = categories.find((c) => c.slug === slug);
+if (!term) return Astro.redirect("/404");
+
+const cards = arrangements.map((a) => ({
+	title: a.title ?? "Sin título",
+	description: a.description,
+	price: a.price,
+	featuredImage: a.photos?.[0] ? { src: a.photos[0], alt: a.title } : undefined,
+	href: `/arreglos/${a.id}`,
+	category: term.name,
+}));
+---
+
+<Base title={`${term.name} - Arreglos`}>
+	<section class="max-w-7xl mx-auto px-4 md:px-12 py-16">
+		<header class="mb-12">
+			<span class="text-xs uppercase tracking-widest font-bold text-[var(--color-muted)]">Categor&iacute;a</span>
+			<h1 class="text-5xl font-black text-[var(--color-text)] mt-2 font-serif">{term.name}</h1>
+			<p class="text-[var(--color-text-secondary)] mt-2">{cards.length} {cards.length === 1 ? "arreglo" : "arreglos"}</p>
+		</header>
+		{cards.length > 0 ? (
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+				{cards.map((card) => <ProductCard {...card} />)}
+			</div>
+		) : (
+			<div class="text-center py-24 bg-[var(--color-brand-blush)]/30 rounded-4xl border border-dashed border-[var(--color-brand-rose)]/20">
+				<p class="text-[var(--color-muted)] font-bold">No hay arreglos en esta categor&iacute;a</p>
+			</div>
+		)}
+	</section>
+</Base>

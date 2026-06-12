@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import { getArrangements, getCategories } from "../lib/api";
+
+let arrangements: Awaited<ReturnType<typeof getArrangements>> = [];
+let categories: Awaited<ReturnType<typeof getCategories>> = [];
+try {
+	[arrangements, categories] = await Promise.all([getArrangements(), getCategories()]);
+} catch {}
+
+const categoriesWithImage = categories.map((cat) => {
+	const prod = arrangements.find((a) => a.category_id === cat.id);
+	const img = prod?.photos?.[0] || null;
+	return { slug: cat.slug, name: cat.name, image: img };
+});
+---
+
+<Base title="Categorías">
+	<div class="max-w-7xl mx-auto px-4 md:px-12 py-16">
+		<div class="mb-16 text-center">
+			<h1 class="text-5xl font-black mb-4 font-serif text-[var(--color-text)] leading-tight">
+				Elige tu Categor&iacute;a
+			</h1>
+			<p class="text-[var(--color-text-secondary)] font-medium text-lg max-w-2xl mx-auto">
+				Explora nuestras creaciones florales organizadas por ocasi&oacute;n. Encuentra exactamente lo que buscas para ese momento especial.
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+			{categoriesWithImage.map((cat) => (
+				<a
+					href={`/buscar?category=${cat.slug}`}
+					class="group block bg-[var(--color-surface)] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[var(--color-brand-rose)]/10 transition-all duration-300 border border-[var(--color-brand-blush)]/60 transform hover:-translate-y-2 no-underline"
+				>
+					<div class="aspect-square bg-[var(--color-brand-blush)]/30 relative overflow-hidden">
+						{cat.image ? (
+							<img src={cat.image} alt={cat.name} class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+						) : (
+							<div class="w-full h-full flex flex-col items-center justify-center text-[var(--color-brand-rose)]/30 p-6 text-center">
+								<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mb-4"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/></svg>
+								<span class="text-xs uppercase tracking-widest font-bold">Sin Imagen</span>
+							</div>
+						)}
+						<div class="absolute inset-0 bg-linear-to-t from-[#2d2235]/80 via-[#2d2235]/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+						<div class="absolute bottom-0 left-0 w-full p-6 translate-y-2 group-hover:translate-y-0 transition-transform">
+							<h3 class="text-2xl font-black text-white drop-shadow-lg font-serif">{cat.name}</h3>
+							<div class="flex items-center gap-2 mt-2 text-[var(--color-brand-rose)] opacity-0 group-hover:opacity-100 transition-opacity delay-100">
+								<span class="text-sm font-bold uppercase tracking-widest">Ver Arreglos</span>
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+							</div>
+						</div>
+					</div>
+				</a>
+			))}
+		</div>
+
+		{categoriesWithImage.length === 0 && (
+			<div class="text-center py-24 bg-[var(--color-brand-blush)]/30 rounded-4xl border border-dashed border-[var(--color-brand-rose)]/20">
+				<p class="text-[var(--color-muted)] text-xl font-black font-serif italic mb-2">"A&uacute;n no hay categor&iacute;as creadas"</p>
+			</div>
+		)}
+	</div>
+</Base>

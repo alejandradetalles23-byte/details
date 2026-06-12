@@ -1,0 +1,395 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Alejandra Detalles - Arreglos Florales",
+		"description": "Tienda de arreglos florales administrada con EmDash CMS",
+		"author": "Alejandra Detalles"
+	},
+	"settings": {
+		"title": "Alejandra Detalles",
+		"tagline": "Arreglos florales para cada ocasión especial"
+	},
+	"collections": [
+		{
+			"slug": "arrangements",
+			"label": "Arreglos",
+			"labelSingular": "Arreglo",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Título",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "description",
+					"label": "Descripción",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "price",
+					"label": "Precio ($)",
+					"type": "number",
+					"required": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Imagen Principal",
+					"type": "image"
+				},
+				{
+					"slug": "photos",
+					"label": "Galería de Fotos",
+					"type": "json"
+				},
+				{
+					"slug": "views",
+					"label": "Vistas",
+					"type": "integer"
+				},
+				{
+					"slug": "likes",
+					"label": "Likes",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "site_config",
+			"label": "Configuración del Sitio",
+			"labelSingular": "Configuración",
+			"supports": [],
+			"fields": [
+				{
+					"slug": "whatsapp_number",
+					"label": "Número WhatsApp",
+					"type": "string"
+				},
+				{
+					"slug": "instagram_url",
+					"label": "URL de Instagram",
+					"type": "string"
+				},
+				{
+					"slug": "address",
+					"label": "Dirección",
+					"type": "string"
+				},
+				{
+					"slug": "footer_text",
+					"label": "Texto del Footer",
+					"type": "text"
+				},
+				{
+					"slug": "about_us",
+					"label": "Sobre Nosotros",
+					"type": "text"
+				},
+				{
+					"slug": "admin_name",
+					"label": "Nombre del Admin",
+					"type": "string"
+				},
+				{
+					"slug": "admin_avatar",
+					"label": "Avatar del Admin",
+					"type": "image"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Páginas",
+			"labelSingular": "Página",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Título",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Contenido",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Categorías",
+			"labelSingular": "Categoría",
+			"hierarchical": true,
+			"collections": ["arrangements"],
+			"terms": [
+				{ "slug": "ramos", "label": "Ramos" },
+				{ "slug": "centros-de-mesa", "label": "Centros de Mesa" },
+				{ "slug": "arreglos-premium", "label": "Arreglos Premium" },
+				{ "slug": "plantas", "label": "Plantas" },
+				{ "slug": "ocasiones-especiales", "label": "Ocasiones Especiales" }
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navegación Principal",
+			"items": [
+				{ "type": "custom", "label": "Inicio", "url": "/" },
+				{ "type": "custom", "label": "Arreglos", "url": "/arreglos" },
+				{ "type": "custom", "label": "Categorías", "url": "/categorias" },
+				{ "type": "custom", "label": "Buscar", "url": "/buscar" },
+				{ "type": "custom", "label": "Nosotros", "url": "/nosotros" },
+				{ "type": "custom", "label": "Contacto", "url": "/contacto" }
+			]
+		}
+	],
+	"content": {
+		"site_config": [
+			{
+				"id": "config-default",
+				"slug": "configuracion",
+				"status": "published",
+				"data": {
+					"whatsapp_number": "584120000000",
+					"instagram_url": "https://instagram.com/alejandradetalles",
+					"address": "Edo. Aragua, Venezuela",
+					"footer_text": "Transformamos sentimientos en arte floral. En Alejandra Detalles cada pétalo cuenta una historia de frescura y elegancia.",
+					"about_us": "Somos un emprendimiento apasionado por el arte floral. En Alejandra Detalles creemos que cada ocasión merece un toque especial, y nos dedicamos a crear arreglos únicos que expresan emociones. Con más de 5 años de experiencia, seleccionamos las flores más frescas y las combinamos con diseños modernos y elegantes para ofrecerte el mejor servicio.",
+					"admin_name": "Alejandra"
+				}
+			}
+		],
+		"arrangements": [
+			{
+				"id": "arr-1",
+				"slug": "ramo-de-rosas-rojas",
+				"status": "published",
+				"data": {
+					"title": "Ramo de Rosas Rojas",
+					"description": "Clásico ramo de 12 rosas rojas envueltas a mano. Ideal para aniversarios, cumpleaños o para decir 'te amo'. Cada rosa es seleccionada cuidadosamente para garantizar su frescura y belleza.",
+					"price": 35.00,
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=800&h=1000&fit=crop",
+							"alt": "Ramo de rosas rojas",
+							"filename": "ramo-rosas-rojas.jpg"
+						}
+					},
+					"photos": [
+						"https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=800&h=1000&fit=crop"
+					],
+					"views": 245,
+					"likes": 32
+				},
+				"taxonomies": {
+					"category": ["ramos"]
+				}
+			},
+			{
+				"id": "arr-2",
+				"slug": "centro-de-mesa-elegante",
+				"status": "published",
+				"data": {
+					"title": "Centro de Mesa Elegante",
+					"description": "Elegante centro de mesa con lirios, hortensias y eucalipto. Perfecto para cenas formales, bodas o eventos corporativos. Diseño sofisticado que captura la atención de todos tus invitados.",
+					"price": 55.00,
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1589128777073-2631ae7e3e3f?w=800&h=1000&fit=crop",
+							"alt": "Centro de mesa elegante",
+							"filename": "centro-mesa-elegante.jpg"
+						}
+					},
+					"photos": [
+						"https://images.unsplash.com/photo-1589128777073-2631ae7e3e3f?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1567696917-0d15b9c6d93d?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=800&h=1000&fit=crop"
+					],
+					"views": 189,
+					"likes": 25
+				},
+				"taxonomies": {
+					"category": ["centros-de-mesa"]
+				}
+			},
+			{
+				"id": "arr-3",
+				"slug": "ramo-silvestre-multicolor",
+				"status": "published",
+				"data": {
+					"title": "Ramo Silvestre Multicolor",
+					"description": "Alegre ramo de flores silvestres con girasoles, margaritas y lavanda. Ideal para alegrar cualquier espacio o regalar en un día especial. Frescura y color en cada tallo.",
+					"price": 28.00,
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=800&h=1000&fit=crop",
+							"alt": "Ramo silvestre multicolor",
+							"filename": "ramo-silvestre.jpg"
+						}
+					},
+					"photos": [
+						"https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1597843786271-1026e9c1e10f?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1491131013175-87eda7f1e259?w=800&h=1000&fit=crop"
+					],
+					"views": 312,
+					"likes": 48
+				},
+				"taxonomies": {
+					"category": ["ramos"]
+				}
+			},
+			{
+				"id": "arr-4",
+				"slug": "arreglo-premium-orquideas",
+				"status": "published",
+				"data": {
+					"title": "Arreglo Premium de Orquídeas",
+					"description": "Exclusivo arreglo con orquídeas phalaenopsis en maceta decorativa de cerámica. Elegancia pura para decoración de interiores de lujo. Incluye instructivo de cuidado.",
+					"price": 85.00,
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1566140967404-b8b3932483f5?w=800&h=1000&fit=crop",
+							"alt": "Arreglo premium de orquídeas",
+							"filename": "arreglo-orquideas.jpg"
+						}
+					},
+					"photos": [
+						"https://images.unsplash.com/photo-1566140967404-b8b3932483f5?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1586581277024-9c3a2a7ce9e8?w=800&h=1000&fit=crop"
+					],
+					"views": 156,
+					"likes": 19
+				},
+				"taxonomies": {
+					"category": ["arreglos-premium"]
+				}
+			},
+			{
+				"id": "arr-5",
+				"slug": "planta-de-lavanda",
+				"status": "published",
+				"data": {
+					"title": "Planta de Lavanda",
+					"description": "Hermosa planta de lavanda en maceta artesanal. Perfecta para regalar o decorar tu hogar con su aroma relajante y sus flores violetas. Fácil cuidado.",
+					"price": 22.00,
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=800&h=1000&fit=crop",
+							"alt": "Planta de lavanda",
+							"filename": "planta-lavanda.jpg"
+						}
+					},
+					"photos": [
+						"https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1470509037662-253afb9320e8?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1462642109801-4ac2971aaf74?w=800&h=1000&fit=crop"
+					],
+					"views": 278,
+					"likes": 41
+				},
+				"taxonomies": {
+					"category": ["plantas"]
+				}
+			},
+			{
+				"id": "arr-6",
+				"slug": "ramo-de-novia-clasico",
+				"status": "published",
+				"data": {
+					"title": "Ramo de Novia Clásico",
+					"description": "Elegante ramo de novia con rosas blancas, eucalipto y detalles en perlas. Diseñado para el día más especial de tu vida. Hecho a mano con flores frescas seleccionadas.",
+					"price": 95.00,
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1567631142496-2d0c0d0eebc4?w=800&h=1000&fit=crop",
+							"alt": "Ramo de novia clásico",
+							"filename": "ramo-novia.jpg"
+						}
+					},
+					"photos": [
+						"https://images.unsplash.com/photo-1567631142496-2d0c0d0eebc4?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1591900773430-1b3aea0d2fc3?w=800&h=1000&fit=crop",
+						"https://images.unsplash.com/photo-1556817411-31ae72fa3ea0?w=800&h=1000&fit=crop"
+					],
+					"views": 420,
+					"likes": 67
+				},
+				"taxonomies": {
+					"category": ["ocasiones-especiales"]
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "about",
+				"slug": "nosotros",
+				"status": "published",
+				"data": {
+					"title": "Nosotros",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Somos un emprendimiento apasionado por el arte floral. En Alejandra Detalles creemos que cada ocasión merece un toque especial, y nos dedicamos a crear arreglos únicos que expresan emociones.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Con más de 5 años de experiencia en el mercado, seleccionamos las flores más frescas y las combinamos con diseños modernos y elegantes para ofrecerte el mejor servicio. Nuestra pasión es transformar sentimientos en arte floral.",
+									"_key": "k3"
+								}
+							],
+							"_key": "k2"
+						}
+					]
+				}
+			},
+			{
+				"id": "contact",
+				"slug": "contacto",
+				"status": "published",
+				"data": {
+					"title": "Contacto",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Queremos formar parte de tus momentos especiales. Contáctanos directamente por WhatsApp para recibir atención personalizada y cotizaciones al instante.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						}
+					]
+				}
+			}
+		]
+	}
+}

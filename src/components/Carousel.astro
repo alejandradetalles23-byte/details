@@ -1,0 +1,142 @@
+---
+export interface CarouselItem {
+	title: string;
+	price?: number;
+	image?: { src?: string; alt?: string };
+	slug: string;
+}
+
+interface Props {
+	items: CarouselItem[];
+}
+
+const { items } = Astro.props;
+const hasItems = items.length > 0;
+---
+
+{hasItems && (
+	<div
+		class="carousel relative w-full overflow-hidden rounded-[2rem] md:rounded-[3rem] shadow-2xl shadow-[var(--color-brand-rose)]/10 bg-neutral-900 group aspect-[4/5] sm:aspect-[16/9] md:aspect-[21/9]"
+		data-items={JSON.stringify(items.map((i) => ({ slug: i.slug })))}
+	>
+		{items.map((item, i) => (
+			<div
+				class="carousel-slide absolute inset-0 transition-all duration-1000 ease-in-out"
+				data-index={i}
+			>
+				<a href={`/arreglos/${item.slug}`} class="block w-full h-full">
+					{item.image?.src ? (
+						<img
+							src={item.image.src}
+							alt={item.image.alt || item.title}
+							class="w-full h-full object-cover opacity-60 scale-105"
+						/>
+					) : (
+						<div class="w-full h-full bg-[var(--color-brand-blush)]/20" />
+					)}
+					<div class="absolute inset-0 bg-linear-to-t md:bg-linear-to-r from-[#2d2235]/90 via-[#2d2235]/60 to-transparent flex items-end md:items-center px-6 py-20 md:py-0 md:px-24">
+						<div class="max-w-2xl w-full text-center md:text-left mb-8 md:mb-0">
+							<span class="text-[var(--color-brand-gold)] text-xs md:text-base font-bold tracking-widest uppercase mb-3 md:mb-4 block">Oferta Exclusiva</span>
+							<h2 class="text-4xl sm:text-5xl md:text-7xl font-serif font-black text-white mb-4 md:mb-6 leading-tight drop-shadow-lg">
+								{item.title}
+							</h2>
+							<div class="flex flex-col md:flex-row items-center gap-4 md:gap-6">
+								{item.price !== undefined && (
+									<span class="text-3xl md:text-4xl font-bold text-[var(--color-brand-rose-dark)] md:text-white drop-shadow-md">${item.price.toFixed(2)}</span>
+								)}
+								<span class="px-8 py-3.5 md:py-4 rounded-full bg-linear-to-r from-[var(--color-brand-rose)] to-[var(--color-brand-sky)] text-white font-bold hover:shadow-lg hover:shadow-[var(--color-brand-rose)]/30 transition-all shadow-xl text-sm md:text-base">
+									Ver Arreglo
+								</span>
+							</div>
+						</div>
+					</div>
+				</a>
+			</div>
+		))}
+
+		<button class="carousel-prev hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white items-center justify-center hover:bg-white/20 transition-all opacity-0 group-hover:opacity-100 cursor-pointer z-10">
+			<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+		</button>
+		<button class="carousel-next hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white items-center justify-center hover:bg-white/20 transition-all opacity-0 group-hover:opacity-100 cursor-pointer z-10">
+			<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+		</button>
+
+		<div class="carousel-dots absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3 z-10">
+			{items.map((_, i) => (
+				<button
+					class="carousel-dot w-2.5 h-2.5 rounded-full transition-all duration-300 bg-white/40 hover:bg-white/60 cursor-pointer"
+					data-index={i}
+				></button>
+			))}
+		</div>
+	</div>
+)}
+
+<script>
+	const carousel = document.querySelector<HTMLElement>(".carousel");
+	if (carousel) {
+		let currentIndex = 0;
+		const slides = carousel.querySelectorAll<HTMLElement>(".carousel-slide");
+		const dots = carousel.querySelectorAll<HTMLButtonElement>(".carousel-dot");
+		const prevBtn = carousel.querySelector<HTMLButtonElement>(".carousel-prev");
+		const nextBtn = carousel.querySelector<HTMLButtonElement>(".carousel-next");
+		const totalSlides = slides.length;
+
+		function showSlide(index: number) {
+			slides.forEach((slide, i) => {
+				if (i === index) {
+					slide.style.opacity = "1";
+					slide.style.transform = "translateX(0)";
+				} else if (i < index) {
+					slide.style.opacity = "0";
+					slide.style.transform = "translateX(-100%)";
+				} else {
+					slide.style.opacity = "0";
+					slide.style.transform = "translateX(100%)";
+				}
+			});
+			dots.forEach((dot, i) => {
+				dot.style.width = i === index ? "1.5rem" : "0.625rem";
+				dot.style.background = i === index ? "var(--color-brand-rose)" : "rgba(255,255,255,0.4)";
+			});
+		}
+
+		function next() {
+			currentIndex = (currentIndex + 1) % totalSlides;
+			showSlide(currentIndex);
+		}
+
+		function prev() {
+			currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+			showSlide(currentIndex);
+		}
+
+		prevBtn?.addEventListener("click", prev);
+		nextBtn?.addEventListener("click", next);
+		dots.forEach((dot) => {
+			dot.addEventListener("click", () => {
+				const idx = parseInt(dot.dataset.index || "0");
+				currentIndex = idx;
+				showSlide(currentIndex);
+			});
+		});
+
+		let touchStartX = 0;
+		let touchEndX = 0;
+		carousel.addEventListener("touchstart", (e) => {
+			touchStartX = e.changedTouches[0].screenX;
+		});
+		carousel.addEventListener("touchend", (e) => {
+			touchEndX = e.changedTouches[0].screenX;
+			if (touchEndX < touchStartX - 50) next();
+			if (touchEndX > touchStartX + 50) prev();
+		});
+
+		// Auto-slide
+		const interval = setInterval(next, 5000);
+		carousel.addEventListener("mouseenter", () => clearInterval(interval));
+		carousel.addEventListener("mouseleave", () => setInterval(next, 5000));
+
+		showSlide(0);
+	}
+</script>

@@ -1,0 +1,87 @@
+---
+export const prerender = false;
+
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { getArrangements, getCategories } from "../lib/api";
+
+const query = Astro.url.searchParams.get("q")?.trim() || "";
+const catParam = Astro.url.searchParams.get("category");
+
+let allArrangements: Awaited<ReturnType<typeof getArrangements>> = [];
+let allCategories: Awaited<ReturnType<typeof getCategories>> = [];
+try {
+	[allArrangements, allCategories] = await Promise.all([getArrangements(), getCategories()]);
+} catch {}
+
+let results: Array<{ title: string; description?: string; price?: number; featuredImage?: { src?: string; alt?: string }; href: string }> = [];
+
+function arrToCard(a: typeof allArrangements[number]) {
+	return {
+		title: a.title ?? "Sin título",
+		description: a.description,
+		price: a.price,
+		featuredImage: a.photos?.[0] ? { src: a.photos[0], alt: a.title } : undefined,
+		href: `/arreglos/${a.id}`,
+	};
+}
+
+if (query) {
+	const q = query.toLowerCase();
+	results = allArrangements
+		.filter((a) => a.title.toLowerCase().includes(q) || (a.description && a.description.toLowerCase().includes(q)))
+		.map(arrToCard);
+} else if (catParam) {
+	const cat = allCategories.find((c) => c.slug === catParam);
+	results = allArrangements
+		.filter((a) => cat && a.category_id === cat.id)
+		.map(arrToCard);
+} else {
+	results = allArrangements.map(arrToCard);
+}
+---
+
+<Base title={query ? `Buscar: ${query}` : "Buscar Arreglos"}>
+	<div class="max-w-7xl mx-auto px-4 md:px-12 py-16">
+		<div class="mb-12">
+			<h1 class="text-5xl font-black mb-8 font-serif text-center leading-tight">
+				{catParam
+					? "Arreglos en categoría"
+					: <>Encuentra el <span class="bg-clip-text text-transparent bg-linear-to-r from-[var(--color-brand-rose-dark)] to-[var(--color-brand-sky-dark)]">Arreglo Perfecto</span></>
+				}
+			</h1>
+			<div class="max-w-2xl mx-auto">
+				<form method="get" action="/buscar" class="relative group">
+					<input
+						type="text"
+						name="q"
+						value={query}
+						placeholder="Buscar por nombre o descripción..."
+						class="w-full px-8 py-5 rounded-full bg-[var(--color-bg)] border border-[var(--color-brand-blush)] shadow-xl shadow-[var(--color-brand-rose)]/5 focus:ring-8 focus:ring-[var(--color-brand-rose)]/10 focus:border-[var(--color-brand-rose)] outline-none transition-all text-xl font-bold pr-16 text-[var(--color-text)]"
+					/>
+					<button type="submit" class="absolute right-6 top-1/2 -translate-y-1/2 text-[var(--color-muted)] group-focus-within:text-[var(--color-brand-rose)] transition-all cursor-pointer">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+					</button>
+				</form>
+			</div>
+		</div>
+
+		{(query || catParam) && results.length > 0 ? (
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+				{results.map((card) => (
+					<ProductCard {...card} />
+				))}
+			</div>
+		) : (query || catParam) && results.length === 0 ? (
+			<div class="text-center py-24 bg-[var(--color-surface)] rounded-4xl border border-dashed border-[var(--color-brand-rose)]/20">
+				<p class="text-[var(--color-muted)] text-xl font-black font-serif italic mb-2">"No hay resultados para esta b&uacute;squeda o categor&iacute;a"</p>
+				<p class="text-xs uppercase tracking-widest text-[var(--color-muted)] font-bold">&iexcl;Prueba con otras palabras o limpia la selecci&oacute;n!</p>
+			</div>
+		) : (
+			<div class="text-center py-24 opacity-30 flex flex-col items-center">
+				<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+				<p class="mt-4 text-[var(--color-muted)] font-bold">Escribe algo para empezar a buscar...</p>
+			</div>
+		)}
+	</div>
+</Base>

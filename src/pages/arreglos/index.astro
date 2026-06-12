@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getArrangements } from "../../lib/api";
+
+let arrangements: Awaited<ReturnType<typeof getArrangements>> = [];
+try { arrangements = await getArrangements(); } catch {}
+
+const cards = arrangements.map((a) => ({
+	title: a.title ?? "Sin título",
+	description: a.description,
+	price: a.price,
+	featuredImage: a.photos?.[0] ? { src: a.photos[0], alt: a.title } : undefined,
+	href: `/arreglos/${a.id}`,
+	category: a.category_name,
+}));
+---
+
+<Base title="Arreglos Florales">
+	<div class="max-w-7xl mx-auto px-4 md:px-12 py-16">
+		<div class="mb-12">
+			<h1 class="text-5xl font-black text-[var(--color-text)] mb-4 font-serif leading-tight">Arreglos Florales</h1>
+			<p class="text-[var(--color-text-secondary)] font-medium">Explora nuestras categor&iacute;as exclusivas dise&ntilde;adas por Alejandra Detalles.</p>
+		</div>
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+			{cards.map((card) => (
+				<ProductCard {...card} />
+			))}
+			{cards.length === 0 && (
+				<div class="col-span-full text-center py-24 bg-neutral-50 rounded-4xl border border-dashed border-neutral-200">
+					<p class="text-[var(--color-muted)] font-bold uppercase tracking-widest">No hay arreglos disponibles actualmente</p>
+				</div>
+			)}
+		</div>
+	</div>
+</Base>
